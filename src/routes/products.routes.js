@@ -1,21 +1,16 @@
 import express from 'express'
+import { 
+    getAllProducts,
+    getProductById,
+    createProduct,
+    deleteProduct
+} from '../controllers/products.controller.js'
 
 const router = express.Router()
 
-router.get('/products', (req, res) => {
-    res.send('Listado de productos')
-})
-
-router.get('/products/:id', (req, res) => {
-    res.send(`Producto con id ${ req.params.id }`)
-})
-
-router.post('/products/create', (req, res) => {
-    res.send('Producto creado')
-})
-
-router.delete('/products/:id', (req, res) => {
-    res.send(`Producto con id ${ req.params.id } eliminado`)
-})
+router.get('/products', getAllProducts)
+router.get('/products/:id', getProductById)
+router.post('/products/create', createProduct)
+router.delete('/products/:id', deleteProduct)
 
 export default router
