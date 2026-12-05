@@ -1,3 +1,4 @@
+import { generateToken } from '../utils/token-generator.js'
 import * as authService from '../services/auth.service.js'
 
 export const login = async (req, res) => {
@@ -10,7 +11,8 @@ export const login = async (req, res) => {
         if (!user) {
             return res.status(401).json({ message: 'Credenciales invalidas' })
         }
-        res.status(200).json({ message: 'Login correcto' })
+        const token = generateToken(user)
+        res.status(200).json({ token })
     } catch (error) {
         res.status(500).json({ message: 'Error al iniciar sesion'})
     }
