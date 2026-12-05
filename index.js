@@ -21,3 +21,5 @@ app.use((req, res) => {
 
 const PORT = 3000
 app.listen(PORT, () => console.log(`http://localhost:${PORT}`))
+
+export default app
